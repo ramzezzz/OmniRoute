@@ -4,9 +4,9 @@
 
 ---
 
-> **ما الذي يعيش فيه: كل دليل عالي المستوى وملف جذر يتم تعقبه، لغرض مكون من سطر واحد.** آخر تحديث: 13-11-2026 (OmniRoute v3.8.54)
+> **ما الذي يعيش فيه: كل دليل عالي المستوى وملف جذر يتم تعقبه، لغرض مكون من سطر واحد.**
 >
-> استخدم هذه الخريطة للعثور على طريقك حول قاعدة التعليمات البرمجية، ثم اتبع الروابط إلى المستندات المخصصة. تم قياس عدد الملفات باستخدام `git ls-files` في التاريخ أعلاه. إنها تتغير مع كل إصدار تقريبًا، لذا تعامل معها على أنها أوامر من حيث الحجم.
+> استخدم هذه الخريطة للعثور على طريقك حول قاعدة التعليمات البرمجية، ثم اتبع الروابط إلى المستندات المخصصة. يأتي عدد الملفات من `git ls-files` ويتغير مع كل إصدار تقريبًا. تعامل معهم كأوامر من حيث الحجم.
 
 ## شجرة المستوى الأعلى
 
@@ -454,12 +454,13 @@ scripts/
 | البرنامج النصي                                                      | غاية                                                                                     |
 | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` عداء                                                         |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (بناء مستقل Next.js )                                                    |
+| `build/build-next-isolated.mjs`                                     | يبني Next.js بعد التحقق من التبعية الأصلية في `npm run build` و `npm run build:fast`     |
+| `build/colocate-standalone.mjs`                                     | حزم العمال المستقلين بعد نجاح Next.js في `npm run build`                                 |
 | `build/prepublish.ts`                                               | `npm run build:cli`: تجميع npm `dist/`                                                   |
 | `build/postinstall.mjs`                                             | ربط npm `postinstall`                                                                    |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                             |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` (يجدد PROVIDER_REFERENCE.md)                            |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` (يولد `src/app/docs/lib/openapi.generated.ts`)                           |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` (يولد `src/app/docs/lib/openapi.generated.ts`)                      |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (مرايا المستندات)                                                     |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                |
 | `release/aggregate-changelog.mjs`                                   | طيات شظايا `changelog.d/` إلى `CHANGELOG.md`                                             |

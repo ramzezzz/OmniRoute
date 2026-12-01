@@ -4,9 +4,9 @@
 
 ---
 
-> **के कहाँ रहन्छ: प्रत्येक ट्र्याक गरिएको शीर्ष-स्तर डाइरेक्टरी र रूट फाइल, एक-लाइन उद्देश्यको साथ।** पछिल्लो पटक अद्यावधिक गरिएको: २०२६-११-१३ (OmniRoute v3.8.54)
+> **के कहाँ रहन्छ: प्रत्येक ट्र्याक गरिएको शीर्ष-स्तर डाइरेक्टरी र रूट फाइल, एक-लाइन उद्देश्यको साथ।**
 >
-> कोडबेस वरिपरि आफ्नो बाटो पत्ता लगाउन यो नक्सा प्रयोग गर्नुहोस्, त्यसपछि समर्पित कागजातहरूको लिङ्कहरू पछ्याउनुहोस्। फाइल गणनाहरू माथिको मितिमा `git ls-files` सँग मापन गरियो। तिनीहरू लगभग हरेक रिलीजको साथ परिवर्तन हुन्छन्, त्यसैले तिनीहरूलाई परिमाणको आदेशको रूपमा व्यवहार गर्नुहोस्।
+> कोडबेस वरिपरि आफ्नो बाटो पत्ता लगाउन यो नक्सा प्रयोग गर्नुहोस्, त्यसपछि समर्पित कागजातहरूको लिङ्कहरू पछ्याउनुहोस्। फाइल गणना `git ls-files` बाट आउँछ र लगभग हरेक रिलीज संग परिवर्तन हुन्छ। तिनीहरूलाई परिमाणको आदेशको रूपमा व्यवहार गर्नुहोस्।
 
 ## उच्च स्तरको रूख
 
@@ -454,12 +454,13 @@ scripts/
 | लिपि                                                                | उद्देश्य                                                                                                  |
 | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` धावक                                                                          |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.js स्ट्यान्डअलोन निर्माण)                                                           |
+| `build/build-next-isolated.mjs`                                     | `npm run build` र `npm run build:fast` मा मूल निर्भरता जाँच पछि Next.js बनाउँछ                            |
+| `build/colocate-standalone.mjs`                                     | Next.js `npm run build` मा सफल भएपछि स्ट्यान्डअलोन कामदारहरूलाई बन्डल गर्दछ                               |
 | `build/prepublish.ts`                                               | `npm run build:cli`: npm `dist/` जम्मा गर्दछ                                                              |
 | `build/postinstall.mjs`                                             | npm `postinstall` हुक                                                                                     |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                              |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` ( PROVIDER_REFERENCE.md पुन: उत्पन्न गर्दछ)                              |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` ( `src/app/docs/lib/openapi.generated.ts` उत्पन्न गर्दछ)                                  |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` ( `src/app/docs/lib/openapi.generated.ts` उत्पन्न गर्दछ)                             |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (कागजात दर्पण)                                                                         |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                                 |
 | `release/aggregate-changelog.mjs`                                   | `changelog.d/` टुक्राहरूलाई `CHANGELOG.md` मा फोल्ड गर्दछ                                                 |

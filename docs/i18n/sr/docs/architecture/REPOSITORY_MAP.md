@@ -4,9 +4,9 @@
 
 ---
 
-> **Шта где живи: сваки праћени директоријум највишег нивоа и роот фајл, са сврхом у једном реду.** Последње ажурирано: 2026-11-13 (OmniRoute в3.8.54)
+> **Шта где живи: сваки праћени директоријум највишег нивоа и роот фајл, са сврхом у једном реду.**
 >
-> Користите ову мапу да бисте се снашли у бази кодова, а затим пратите везе до наменских докумената. Број датотека је мерен помоћу `git ls-files` на датум изнад. Они се мењају са скоро сваким издањем, па их третирајте као редове величине.
+> Користите ову мапу да бисте се снашли у бази кодова, а затим пратите везе до наменских докумената. Број датотека долази од `git ls-files` и мења се са скоро сваким издањем. Третирајте их као редове величине.
 
 ## Дрво највишег нивоа
 
@@ -413,7 +413,7 @@ open-sse/
 
 ## `scripts/` — градња, капије и алати
 
-Око 435 праћених фајлова. Нове скрипте иду у једну од поддиректорија које `AGENTS.md` дозвољава; једнократни код иде у `scripts/ad-hoc/`.
+Око 435 праћених фајлова. Нове скрипте иду у једну од поддиректорија које дозвољава `AGENTS.md`; једнократни код иде у `scripts/ad-hoc/`.
 
 ```
 scripts/
@@ -454,12 +454,13 @@ scripts/
 | Скрипта                                                             | Сврха                                                                                        |
 | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` тркач                                                            |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.js самостална верзија)                                                 |
+| `build/build-next-isolated.mjs`                                     | Гради Next.js након изворне провере зависности у `npm run build` и `npm run build:fast`      |
+| `build/colocate-standalone.mjs`                                     | Групује самосталне раднике након што Next.js успе у `npm run build`                          |
 | `build/prepublish.ts`                                               | `npm run build:cli`: саставља нпм `dist/`                                                    |
 | `build/postinstall.mjs`                                             | нпм `postinstall` кука                                                                       |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                 |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` (регенерише PROVIDER_REFERENCE.мд)                          |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` (генерира `src/app/docs/lib/openapi.generated.ts`)                           |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` (генерира `src/app/docs/lib/openapi.generated.ts`)                      |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (огледала докумената)                                                     |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                    |
 | `release/aggregate-changelog.mjs`                                   | Преклапа `changelog.d/` фрагменте у `CHANGELOG.md`                                           |

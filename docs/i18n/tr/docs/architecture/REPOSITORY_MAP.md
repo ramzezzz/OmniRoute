@@ -4,9 +4,9 @@
 
 ---
 
-> **Neyin nerede yaşadığı: izlenen her üst düzey dizin ve kök dosya, tek satırlık bir amaçla.** Son güncelleme: 2026-11-13 (OmniRoute v3.8.54)
+> **Neyin nerede yaşadığı: tek satırlık bir amaçla izlenen her üst düzey dizin ve kök dosya.**
 >
-> Kod tabanında yolunuzu bulmak için bu haritayı kullanın, ardından özel dokümanlara giden bağlantıları izleyin. Dosya sayıları yukarıdaki tarihte `git ls-files` ile ölçülmüştür. Neredeyse her sürümde değişirler, bu nedenle bunları büyüklük sıraları olarak ele alın.
+> Kod tabanında yolunuzu bulmak için bu haritayı kullanın, ardından özel dokümanlara giden bağlantıları izleyin. Dosya sayıları `git ls-files` gelir ve neredeyse her sürümde değişir. Onlara büyüklük sıraları olarak davranın.
 
 ## Üst düzey ağaç
 
@@ -454,13 +454,14 @@ Sık kullanılan giriş noktaları:
 | Senaryo                                                             | Amaç                                                                                                           |
 | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` koşucusu                                                                           |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.js bağımsız yapı)                                                                        |
+| `build/build-next-isolated.mjs`                                     | `npm run build` ve `npm run build:fast` yerel bağımlılık kontrolünden sonra Next.js oluşturur                  |
+| `build/colocate-standalone.mjs`                                     | Next.js `npm run build` başarılı olduktan sonra bağımsız çalışanları paketler                                  |
 | `build/prepublish.ts`                                               | `npm run build:cli`: npm `dist/` birleştirir                                                                   |
 | `build/postinstall.mjs`                                             | npm `postinstall` kancası                                                                                      |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                                   |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` ( PROVIDER_REFERENCE.md'yi yeniden oluşturur)                                 |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` ( `src/app/docs/lib/openapi.generated.ts` üretir)                                              |
-| `i18n/run-translation.mjs`                                          | `npm run i18n:run` (belge aynaları)                                                                            |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` ( `src/app/docs/lib/openapi.generated.ts` üretir)                                         |
+| `i18n/run-translation.mjs`                                          | `npm run i18n:run` (belgelerin aynaları)                                                                       |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                                      |
 | `release/aggregate-changelog.mjs`                                   | `changelog.d/` parçalarını `CHANGELOG.md` katlar                                                               |
 | `check/check-fabricated-docs.mjs`                                   | `npm run check:fabricated-docs` (belge doğruluk kapısı)                                                        |

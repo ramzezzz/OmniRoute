@@ -4,9 +4,9 @@
 
 ---
 
-> **តើកន្លែងណាដែលរស់នៅ៖ រាល់ថតកម្រិតកំពូលដែលបានតាមដាន និងឯកសារឫសគល់ ដោយមានគោលបំណងតែមួយជួរ។** អាប់ដេតចុងក្រោយ៖ 2026-11-13 (OmniRoute v3.8.54)
+> **តើកន្លែងណាដែលរស់នៅ៖ រាល់ថតកម្រិតកំពូលដែលបានតាមដាន និងឯកសារឫសគល់ ដោយមានគោលបំណងតែមួយជួរ។**
 >
-> ប្រើផែនទីនេះដើម្បីស្វែងរកផ្លូវរបស់អ្នកជុំវិញមូលដ្ឋានកូដ បន្ទាប់មកធ្វើតាមតំណទៅកាន់ឯកសារដែលយកចិត្តទុកដាក់។ ចំនួនឯកសារត្រូវបានវាស់ដោយ `git ls-files` នៅកាលបរិច្ឆេទខាងលើ។ ពួកវាផ្លាស់ប្តូរស្ទើរតែគ្រប់ការចេញផ្សាយ ដូច្នេះចាត់ទុកពួកវាជាលំដាប់នៃទំហំ។
+> ប្រើផែនទីនេះដើម្បីស្វែងរកផ្លូវរបស់អ្នកជុំវិញមូលដ្ឋានកូដ បន្ទាប់មកធ្វើតាមតំណទៅកាន់ឯកសារដែលយកចិត្តទុកដាក់។ ចំនួនឯកសារបានមកពី `git ls-files` ហើយផ្លាស់ប្តូរស្ទើរតែរាល់ការចេញផ្សាយ។ ចាត់ទុកពួកវាជាលំដាប់នៃទំហំ។
 
 ## ដើមឈើកម្រិតកំពូល
 
@@ -451,25 +451,26 @@ scripts/
 
 ចំណុចចូលប្រើញឹកញាប់៖
 
-| ស្គ្រីប                                                             | គោលបំណង                                                                                         |
-| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `dev/run-next.mjs`                                                  | អ្នករត់`npm run dev` / `npm start`                                                              |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.js standalone build)                                                      |
-| `build/prepublish.ts`                                               | `npm run build:cli`: ប្រមូលផ្តុំ npm `dist/`                                                    |
-| `build/postinstall.mjs`                                             | npm `postinstall` ទំពក់                                                                         |
-| `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                    |
-| `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` (បង្កើត PROVIDER_REFERENCE.md ឡើងវិញ)                          |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` (បង្កើត `src/app/docs/lib/openapi.generated.ts`)                                |
-| `i18n/run-translation.mjs`                                          | `npm run i18n:run` (កញ្ចក់ឯកសារ)                                                                |
-| `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                       |
-| `release/aggregate-changelog.mjs`                                   | បត់បំណែក `changelog.d/` ទៅជា `CHANGELOG.md`                                                     |
-| `check/check-fabricated-docs.mjs`                                   | `npm run check:fabricated-docs` (ច្រកទ្វារភាពត្រឹមត្រូវនៃឯកសារ)                                 |
-| `check/check-tracked-artifacts.mjs`                                 | `npm run check:tracked-artifacts` (រារាំងផ្លូវ `_*` ឫសដែលបានតាមដាន)                             |
-| `quality/check-quality-ratchet.mjs`                                 | `npm run quality:ratchet` (ទ្រេតម៉ែត្រធៀបនឹង `config/quality/`)                                 |
-| `dev/run-playwright-tests.mjs`                                      | `npm run test:e2e`                                                                              |
-| `dev/run-protocol-clients-tests.mjs`, `dev/run-ecosystem-tests.mjs` | `npm run test:protocols:e2e`, `npm run test:ecosystem`                                          |
-| `dev/new-worktree.sh`                                               | បង្កើត worktree អភិវឌ្ឍន៍ដាច់ដោយឡែក — ឃើញ [WORKTREE_ISOLATION.md](../ops/WORKTREE_ISOLATION.md) |
-| `dev/sync-ui-kit.sh`                                                | ធ្វើសមកាលកម្ម `packages/ui-kit/src` ទៅនឹងការប្តេជ្ញាចិត្តដែលបានខ្ទាស់                           |
+| ស្គ្រីប                                                             | គោលបំណង                                                                                              |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `dev/run-next.mjs`                                                  | អ្នករត់`npm run dev` / `npm start`                                                                   |
+| `build/build-next-isolated.mjs`                                     | បង្កើត Next.js បន្ទាប់ពីការត្រួតពិនិត្យភាពអាស្រ័យដើមនៅក្នុង `npm run build` និង `npm run build:fast` |
+| `build/colocate-standalone.mjs`                                     | បណ្តុំកម្មករតែម្នាក់ឯងបន្ទាប់ពី Next.js ជោគជ័យក្នុង `npm run build`                                  |
+| `build/prepublish.ts`                                               | `npm run build:cli`: ប្រមូលផ្តុំ npm `dist/`                                                         |
+| `build/postinstall.mjs`                                             | npm `postinstall` ទំពក់                                                                              |
+| `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                         |
+| `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` (បង្កើត PROVIDER_REFERENCE.md ឡើងវិញ)                               |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` (បង្កើត `src/app/docs/lib/openapi.generated.ts`)                                |
+| `i18n/run-translation.mjs`                                          | `npm run i18n:run` (កញ្ចក់ឯកសារ)                                                                     |
+| `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                            |
+| `release/aggregate-changelog.mjs`                                   | បត់បំណែក `changelog.d/` ទៅជា `CHANGELOG.md`                                                          |
+| `check/check-fabricated-docs.mjs`                                   | `npm run check:fabricated-docs` (ច្រកទ្វារភាពត្រឹមត្រូវនៃឯកសារ)                                      |
+| `check/check-tracked-artifacts.mjs`                                 | `npm run check:tracked-artifacts` (រារាំងផ្លូវ `_*` ឫសដែលបានតាមដាន)                                  |
+| `quality/check-quality-ratchet.mjs`                                 | `npm run quality:ratchet` (ទ្រេតម៉ែត្រធៀបនឹង `config/quality/`)                                      |
+| `dev/run-playwright-tests.mjs`                                      | `npm run test:e2e`                                                                                   |
+| `dev/run-protocol-clients-tests.mjs`, `dev/run-ecosystem-tests.mjs` | `npm run test:protocols:e2e`, `npm run test:ecosystem`                                               |
+| `dev/new-worktree.sh`                                               | បង្កើត worktree អភិវឌ្ឍន៍ដាច់ដោយឡែក — ឃើញ [WORKTREE_ISOLATION.md](../ops/WORKTREE_ISOLATION.md)      |
+| `dev/sync-ui-kit.sh`                                                | ធ្វើសមកាលកម្ម `packages/ui-kit/src` ទៅនឹងការប្តេជ្ញាចិត្តដែលបានខ្ទាស់                                |
 
 សារពើភ័ណ្ឌ និងគោលនយោបាយរបស់ច្រកទ្វារ៖ [QUALITY_GATES.md](QUALITY_GATES.md).
 

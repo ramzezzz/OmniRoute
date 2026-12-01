@@ -4,9 +4,9 @@
 
 ---
 
-> **ਕੀ ਰਹਿੰਦਾ ਹੈ ਕਿੱਥੇ: ਹਰੇਕ ਟ੍ਰੈਕ ਕੀਤੀ ਸਿਖਰ-ਪੱਧਰੀ ਡਾਇਰੈਕਟਰੀ ਅਤੇ ਰੂਟ ਫਾਈਲ, ਇੱਕ-ਲਾਈਨ ਉਦੇਸ਼ ਨਾਲ।** ਆਖਰੀ ਵਾਰ ਅੱਪਡੇਟ ਕੀਤਾ ਗਿਆ: 2026-11-13 (OmniRoute v3.8.54)
+> **ਕੀ ਰਹਿੰਦਾ ਹੈ ਕਿੱਥੇ: ਹਰੇਕ ਟਰੈਕ ਕੀਤੀ ਸਿਖਰ-ਪੱਧਰੀ ਡਾਇਰੈਕਟਰੀ ਅਤੇ ਰੂਟ ਫਾਈਲ, ਇੱਕ-ਲਾਈਨ ਉਦੇਸ਼ ਨਾਲ।**
 >
-> ਕੋਡਬੇਸ ਦੇ ਆਲੇ-ਦੁਆਲੇ ਆਪਣਾ ਰਸਤਾ ਲੱਭਣ ਲਈ ਇਸ ਨਕਸ਼ੇ ਦੀ ਵਰਤੋਂ ਕਰੋ, ਫਿਰ ਸਮਰਪਿਤ ਦਸਤਾਵੇਜ਼ਾਂ ਦੇ ਲਿੰਕਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ। ਉਪਰੋਕਤ ਮਿਤੀ 'ਤੇ ਫਾਈਲਾਂ ਦੀ ਗਿਣਤੀ ਨੂੰ `git ls-files` ਨਾਲ ਮਾਪਿਆ ਗਿਆ ਸੀ। ਉਹ ਲਗਭਗ ਹਰ ਰੀਲੀਜ਼ ਦੇ ਨਾਲ ਬਦਲਦੇ ਹਨ, ਇਸਲਈ ਉਹਨਾਂ ਨੂੰ ਤੀਬਰਤਾ ਦੇ ਆਦੇਸ਼ਾਂ ਵਜੋਂ ਮੰਨੋ।
+> ਕੋਡਬੇਸ ਦੇ ਆਲੇ-ਦੁਆਲੇ ਆਪਣਾ ਰਸਤਾ ਲੱਭਣ ਲਈ ਇਸ ਨਕਸ਼ੇ ਦੀ ਵਰਤੋਂ ਕਰੋ, ਫਿਰ ਸਮਰਪਿਤ ਦਸਤਾਵੇਜ਼ਾਂ ਦੇ ਲਿੰਕਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ। ਫਾਈਲਾਂ ਦੀ ਗਿਣਤੀ `git ls-files` ਤੋਂ ਆਉਂਦੀ ਹੈ ਅਤੇ ਲਗਭਗ ਹਰ ਰੀਲੀਜ਼ ਦੇ ਨਾਲ ਬਦਲ ਜਾਂਦੀ ਹੈ। ਉਹਨਾਂ ਨੂੰ ਵਿਸ਼ਾਲਤਾ ਦੇ ਆਦੇਸ਼ਾਂ ਵਜੋਂ ਵਰਤੋ।
 
 ## ਸਿਖਰ-ਪੱਧਰ ਦਾ ਰੁੱਖ
 
@@ -454,12 +454,13 @@ scripts/
 | ਸਕ੍ਰਿਪਟ                                                             | ਮਕਸਦ                                                                                                    |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` ਦੌੜਾਕ                                                                       |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.js ਸਟੈਂਡਅਲੋਨ ਬਿਲਡ)                                                                |
+| `build/build-next-isolated.mjs`                                     | `npm run build` ਅਤੇ `npm run build:fast` ਵਿੱਚ ਮੂਲ ਨਿਰਭਰਤਾ ਜਾਂਚ ਤੋਂ ਬਾਅਦ Next.js ਬਣਾਉਂਦਾ ਹੈ              |
+| `build/colocate-standalone.mjs`                                     | Next.js `npm run build` ਵਿੱਚ ਸਫ਼ਲ ਹੋਣ ਤੋਂ ਬਾਅਦ ਸਟੈਂਡਅਲੋਨ ਵਰਕਰਾਂ ਨੂੰ ਬੰਡਲ ਕਰਦਾ ਹੈ                        |
 | `build/prepublish.ts`                                               | `npm run build:cli`: npm `dist/` ਨੂੰ ਇਕੱਠਾ ਕਰਦਾ ਹੈ                                                      |
 | `build/postinstall.mjs`                                             | npm `postinstall` ਹੁੱਕ                                                                                  |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                            |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` ( PROVIDER_REFERENCE.md ਨੂੰ ਮੁੜ ਤਿਆਰ ਕਰਦਾ ਹੈ)                          |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` ( `src/app/docs/lib/openapi.generated.ts` ਪੈਦਾ ਕਰਦਾ ਹੈ)                                 |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` ( `src/app/docs/lib/openapi.generated.ts` ਪੈਦਾ ਕਰਦਾ ਹੈ)                            |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (ਡੌਕਸ ਮਿਰਰ)                                                                          |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                               |
 | `release/aggregate-changelog.mjs`                                   | `changelog.d/` ਟੁਕੜਿਆਂ ਨੂੰ `CHANGELOG.md` ਵਿੱਚ ਜੋੜਦਾ ਹੈ                                                 |

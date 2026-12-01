@@ -4,9 +4,9 @@
 
 ---
 
-> **ಎಲ್ಲಿ ವಾಸಿಸುತ್ತದೆ: ಪ್ರತಿ ಟ್ರ್ಯಾಕ್ ಮಾಡಲಾದ ಉನ್ನತ ಮಟ್ಟದ ಡೈರೆಕ್ಟರಿ ಮತ್ತು ರೂಟ್ ಫೈಲ್, ಒಂದು ಸಾಲಿನ ಉದ್ದೇಶದೊಂದಿಗೆ.** ಕೊನೆಯದಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ: 2026-11-13 (OmniRoute v3.8.54)
+> **ಎಲ್ಲಿ ವಾಸಿಸುತ್ತದೆ: ಪ್ರತಿ ಟ್ರ್ಯಾಕ್ ಮಾಡಲಾದ ಉನ್ನತ ಮಟ್ಟದ ಡೈರೆಕ್ಟರಿ ಮತ್ತು ರೂಟ್ ಫೈಲ್, ಒಂದು ಸಾಲಿನ ಉದ್ದೇಶದೊಂದಿಗೆ.**
 >
-> ಕೋಡ್ಬೇಸ್ನಲ್ಲಿ ನಿಮ್ಮ ಮಾರ್ಗವನ್ನು ಕಂಡುಹಿಡಿಯಲು ಈ ನಕ್ಷೆಯನ್ನು ಬಳಸಿ, ನಂತರ ಮೀಸಲಾದ ಡಾಕ್ಸ್ಗೆ ಲಿಂಕ್ಗಳನ್ನು ಅನುಸರಿಸಿ. ಮೇಲಿನ ದಿನಾಂಕದಂದು ಫೈಲ್ ಎಣಿಕೆಗಳನ್ನು `git ls-files` ನೊಂದಿಗೆ ಅಳೆಯಲಾಗುತ್ತದೆ. ಅವು ಪ್ರತಿಯೊಂದು ಬಿಡುಗಡೆಯೊಂದಿಗೆ ಬದಲಾಗುತ್ತವೆ, ಆದ್ದರಿಂದ ಅವುಗಳನ್ನು ಪರಿಮಾಣದ ಆದೇಶಗಳಾಗಿ ಪರಿಗಣಿಸಿ.
+> ಕೋಡ್ಬೇಸ್ನಲ್ಲಿ ನಿಮ್ಮ ಮಾರ್ಗವನ್ನು ಕಂಡುಹಿಡಿಯಲು ಈ ನಕ್ಷೆಯನ್ನು ಬಳಸಿ, ನಂತರ ಮೀಸಲಾದ ಡಾಕ್ಸ್ಗೆ ಲಿಂಕ್ಗಳನ್ನು ಅನುಸರಿಸಿ. ಫೈಲ್ ಎಣಿಕೆಗಳು `git ls-files` ನಿಂದ ಬರುತ್ತವೆ ಮತ್ತು ಪ್ರತಿಯೊಂದು ಬಿಡುಗಡೆಯೊಂದಿಗೆ ಬದಲಾಗುತ್ತವೆ. ಅವುಗಳನ್ನು ಪರಿಮಾಣದ ಆದೇಶಗಳಾಗಿ ಪರಿಗಣಿಸಿ.
 
 ## ಉನ್ನತ ಮಟ್ಟದ ಮರ
 
@@ -454,12 +454,13 @@ scripts/
 | ಸ್ಕ್ರಿಪ್ಟ್                                                          | ಉದ್ದೇಶ                                                                                                        |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` ಓಟಗಾರ                                                                             |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.js ಸ್ವತಂತ್ರ ನಿರ್ಮಾಣ)                                                                    |
+| `build/build-next-isolated.mjs`                                     | `npm run build` ಮತ್ತು `npm run build:fast` ನಲ್ಲಿ ಸ್ಥಳೀಯ ಅವಲಂಬನೆ ಪರಿಶೀಲನೆಯ ನಂತರ Next.js ನಿರ್ಮಿಸುತ್ತದೆ          |
+| `build/colocate-standalone.mjs`                                     | Next.js `npm run build` ನಲ್ಲಿ ಯಶಸ್ವಿಯಾದ ನಂತರ ಸ್ವತಂತ್ರ ಕೆಲಸಗಾರರನ್ನು ಬಂಡಲ್ ಮಾಡುತ್ತದೆ                            |
 | `build/prepublish.ts`                                               | `npm run build:cli`: npm `dist/` ಅನ್ನು ಜೋಡಿಸುತ್ತದೆ                                                            |
 | `build/postinstall.mjs`                                             | npm `postinstall` ಹುಕ್                                                                                        |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                                  |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` ( PROVIDER_REFERENCE.md ಅನ್ನು ಪುನರುತ್ಪಾದಿಸುತ್ತದೆ)                            |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` ( `src/app/docs/lib/openapi.generated.ts` ಉತ್ಪಾದಿಸುತ್ತದೆ)                                     |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` ( `src/app/docs/lib/openapi.generated.ts` ಉತ್ಪಾದಿಸುತ್ತದೆ)                                |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (ಡಾಕ್ಸ್ ಕನ್ನಡಿಗಳು)                                                                         |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                                     |
 | `release/aggregate-changelog.mjs`                                   | `changelog.d/` ತುಣುಕುಗಳನ್ನು `CHANGELOG.md` ಗೆ ಮಡಿಸುತ್ತದೆ                                                      |

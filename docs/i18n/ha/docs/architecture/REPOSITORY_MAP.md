@@ -4,9 +4,9 @@
 
 ---
 
-> **Abin da ke rayuwa a inda: kowane babban fayil na babban matakin sa ido da tushen fayil, tare da manufar layi ɗaya.** An sabunta ta ƙarshe: 2026-11-13 (OmniRoute v3.8.54)
+> **Abin da ke rayuwa a inda: kowane babban fayil na babban matakin sa ido da tushen fayil, tare da manufar layi ɗaya.**
 >
-> Yi amfani da wannan taswirar don nemo hanyarku a kusa da codebase, sannan ku bi hanyoyin haɗin kai zuwa takaddun kwazo. An auna kididdigar fayil da `git ls-files` a ranar da ke sama. Suna canzawa tare da kusan kowane saki, don haka ɗaukar su azaman umarni na girma.
+> Yi amfani da wannan taswirar don nemo hanyar ku a kusa da codebase, sannan ku bi hanyoyin haɗin kai zuwa takaddun kwazo. Lissafin fayil ya fito daga `git ls-files` kuma yana canzawa tare da kusan kowane saki. Ɗauke su azaman umarni na girma.
 
 ## Itace babba
 
@@ -454,12 +454,13 @@ Wuraren shigarwa da ake yawan amfani da su:
 | Rubutun                                                             | Manufar                                                                                              |
 | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` mai gudu                                                                 |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.js standalone gini)                                                            |
+| `build/build-next-isolated.mjs`                                     | Yana gina Next.js bayan rajistan dogaro na asali a cikin `npm run build` da `npm run build:fast`     |
+| `build/colocate-standalone.mjs`                                     | Haɗa ma'aikata na tsaye bayan Next.js ta yi nasara a `npm run build`                                 |
 | `build/prepublish.ts`                                               | `npm run build:cli`: tara npm `dist/`                                                                |
 | `build/postinstall.mjs`                                             | npm `postinstall`                                                                                    |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                         |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` (yana sabunta PROVIDER_REFERENCE.md)                                |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` (yana haifar da `src/app/docs/lib/openapi.generated.ts`)                             |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` (yana haifar da `src/app/docs/lib/openapi.generated.ts`)                        |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (docs mirrors)                                                                    |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                            |
 | `release/aggregate-changelog.mjs`                                   | Ninke guntun `changelog.d/` zuwa `CHANGELOG.md`                                                      |

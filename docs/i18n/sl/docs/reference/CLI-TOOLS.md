@@ -4,8 +4,6 @@
 
 ---
 
-Zadnja posodobitev: 2026-08-23
-
 OmniRoute se integrira s tremi kategorijami orodij CLI, razporejenih na treh namenskih straneh nadzorne plošče:
 
 | Stran        | Pot                     | Koncept                                                                                    | štetje        |
@@ -224,18 +222,18 @@ interface ToolBatchStatus {
 
 Nova orodja z `configType: "custom"` imajo namenske nastavitve API routes:
 
-| Pot                                         | Orodje                                                                          |
-| ------------------------------------------- | ------------------------------------------------------------------------------- |
-| `POST /api/cli-tools/forge-settings`        | ForgeCode (.forge.toml)                                                         |
-| `POST /api/cli-tools/jcode-settings`        | jcode (--base-url )                                                             |
-| `POST /api/cli-tools/deepseek-tui-settings` | DeepSeek TUI (OPENAI_BASE_URL, dediščina)                                       |
-| `POST /api/cli-tools/codewhale-settings`    | CodeWhale (OPENAI_BASE_URL, primarna + podedovana `~/.deepseek` sinhronizacija) |
-| `POST /api/cli-tools/smelt-settings`        | Smelt                                                                           |
-| `POST /api/cli-tools/pi-settings`           | Pi kodirni agent (`~/.pi/agent/models.json`, `providers.omniroute`)             |
-| `POST /api/cli-tools/grok-build-settings`   | Zgradba Grok (~/.grok/config.toml, `[model.omniroute]`)                         |
-| `POST /api/cli-tools/qwen-settings`         | koda Qwen ( namenski ključ `~/.qwen/settings.json` + `.env` )                   |
+| Pot                                         | Orodje                                                                           |
+| ------------------------------------------- | -------------------------------------------------------------------------------- |
+| `POST /api/cli-tools/forge-settings`        | ForgeCode (.forge.toml)                                                          |
+| `POST /api/cli-tools/jcode-settings`        | jcode (--base-url )                                                              |
+| `POST /api/cli-tools/deepseek-tui-settings` | DeepSeek TUI (OPENAI_BASE_URL, dediščina)                                        |
+| `POST /api/cli-tools/codewhale-settings`    | CodeWhale (OPENAI_BASE_URL, primarna + podedovana sinhronizacija `~/.deepseek` ) |
+| `POST /api/cli-tools/smelt-settings`        | Smelt                                                                            |
+| `POST /api/cli-tools/pi-settings`           | Pi kodirni agent (`~/.pi/agent/models.json`, `providers.omniroute`)              |
+| `POST /api/cli-tools/grok-build-settings`   | Zgradba Grok (~/.grok/config.toml, `[model.omniroute]`)                          |
+| `POST /api/cli-tools/qwen-settings`         | koda Qwen ( namenski ključ `~/.qwen/settings.json` + `.env` )                    |
 
-Vse poti uporabljajo `sanitizeErrorMessage()` za odzive na napake (trdo pravilo št. 12).
+Vse poti uporabljajo `sanitizeErrorMessage()` za odzive na napake (trdo pravilo #12).
 
 ---
 

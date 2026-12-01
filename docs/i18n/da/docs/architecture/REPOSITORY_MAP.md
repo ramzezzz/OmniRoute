@@ -4,9 +4,9 @@
 
 ---
 
-> **Hvad bor hvor: hver sporet mappe på øverste niveau og rodfil med et enkelt-linje formål.** Sidst opdateret: 2026-11-13 (OmniRoute v3.8.54)
+> **Hvad bor hvor: hver sporet mappe på øverste niveau og rodfil, med et enkelt-linje formål.**
 >
-> Brug dette kort til at finde rundt i kodebasen, og følg derefter linkene til de dedikerede dokumenter. Filantal blev målt med `git ls-files` på ovenstående dato. De ændrer sig med næsten hver udgivelse, så behandl dem som størrelsesordener.
+> Brug dette kort til at finde rundt i kodebasen, og følg derefter linkene til de dedikerede dokumenter. Filantal kommer fra `git ls-files` og ændres med næsten hver udgivelse. Behandl dem som størrelsesordener.
 
 ## Træ på øverste niveau
 
@@ -454,13 +454,14 @@ Ofte brugte indgangspunkter:
 | Manuskript                                                          | Formål                                                                                               |
 | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` løber                                                                    |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.js selvstændig build)                                                          |
+| `build/build-next-isolated.mjs`                                     | Bygger Next.js efter den oprindelige afhængighedskontrol i `npm run build` og `npm run build:fast`   |
+| `build/colocate-standalone.mjs`                                     | Samler selvstændige arbejdere, efter at Next.js har succes med `npm run build`                       |
 | `build/prepublish.ts`                                               | `npm run build:cli`: samler npm `dist/`                                                              |
 | `build/postinstall.mjs`                                             | npm `postinstall` krog                                                                               |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                         |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` (genskaber PROVIDER_REFERENCE.md)                                   |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` (genererer `src/app/docs/lib/openapi.generated.ts`)                                  |
-| `i18n/run-translation.mjs`                                          | `npm run i18n:run` (dokumenter spejle)                                                               |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` (genererer `src/app/docs/lib/openapi.generated.ts`)                             |
+| `i18n/run-translation.mjs`                                          | `npm run i18n:run` (docs spejle)                                                                     |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                            |
 | `release/aggregate-changelog.mjs`                                   | Folder `changelog.d/` -fragmenter til `CHANGELOG.md`                                                 |
 | `check/check-fabricated-docs.mjs`                                   | `npm run check:fabricated-docs` (doc nøjagtighedsport)                                               |

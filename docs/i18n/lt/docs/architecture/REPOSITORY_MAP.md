@@ -4,12 +4,9 @@
 
 ---
 
-> **Čia pateikti visi sekami aukščiausio lygio katalogai ir šakniniai failai, o jų paskirtis aprašyta viena eilute.**
-> Atnaujinta 2026-11-13 (OmniRoute v3.8.54)
+> **Kas kur gyvena: kiekvienas stebimas aukščiausio lygio katalogas ir šakninis failas, kurio paskirtis yra viena eilutė.**
 >
-> Šis žemėlapis padės susiorientuoti kodo bazėje. Išsamesnius aprašymus rasite atitinkamose nuorodose.
-> Failų skaičius tą dieną nustatytas naudojant `git ls-files`. Jis keičiasi beveik su kiekvienu
-> leidimu, todėl pateikti skaičiai nurodo apytikslį mastą.
+> Naudokite šį žemėlapį, kad surastumėte kelią kodų bazėje, tada sekite nuorodas į tam skirtus dokumentus. Failų skaičius gaunamas iš `git ls-files` ir keičiasi beveik kiekvieną kartą. Apsvarstykite juos kaip dydžio eiles.
 
 ## Aukščiausio lygio medis
 
@@ -416,7 +413,7 @@ Tai nėra npm darbo vietos. Kiekvienas turi savo `package.json` ir užrakinimo f
 
 ## `scripts/` — konstrukcija, vartai ir įrankiai
 
-Apie 435 sekami failai. Nauji scenarijai patenka į vieną iš poaplankių, kuriuos leidžia `AGENTS.md`; vienkartinis kodas patenka į `scripts/ad-hoc/`.
+Apie 435 sekami failai. Nauji scenarijai patenka į vieną iš poaplankių, kuriuos leidžia `AGENTS.md`; vienkartinis kodas eina į `scripts/ad-hoc/`.
 
 ```
 scripts/
@@ -457,12 +454,13 @@ Dažnai naudojami įėjimo taškai:
 | Scenarijus                                                          | Tikslas                                                                                         |
 | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` bėgikas                                                             |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (atskira Next.js konstrukcija)                                                  |
+| `build/build-next-isolated.mjs`                                     | Sukuria Next.js po savosios priklausomybės patikros `npm run build` ir `npm run build:fast`     |
+| `build/colocate-standalone.mjs`                                     | Sujungia atskirus darbuotojus po to, kai Next.js pasiseka `npm run build`                       |
 | `build/prepublish.ts`                                               | `npm run build:cli`: surenka npm `dist/`                                                        |
 | `build/postinstall.mjs`                                             | npm `postinstall` kabliukas                                                                     |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                    |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` (atkuria PROVIDER_REFERENCE.md)                                |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` (generuoja `src/app/docs/lib/openapi.generated.ts`)                             |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` (generuoja `src/app/docs/lib/openapi.generated.ts`)                        |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (dokumentų veidrodžiai)                                                      |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                       |
 | `release/aggregate-changelog.mjs`                                   | Sulenkia `changelog.d/` fragmentus į `CHANGELOG.md`                                             |

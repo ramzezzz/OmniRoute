@@ -4,9 +4,9 @@
 
 ---
 
-> **မည်သည့်နေရာတွင် နေထိုင်သည်- တစ်ကြောင်းတည်းသော ရည်ရွယ်ချက်ဖြင့် ခြေရာခံထားသော ထိပ်တန်းအဆင့်လမ်းညွှန်နှင့် root ဖိုင်တိုင်း။** နောက်ဆုံး မွမ်းမံပြင်ဆင်သည်- 2026-11-13 (OmniRoute v3.8.54)
+> **မည်သည့်နေရာတွင် နေထိုင်သည်- တစ်ကြောင်းတည်းသော ရည်ရွယ်ချက်ဖြင့် ခြေရာခံထားသော ထိပ်တန်းအဆင့်လမ်းညွှန်နှင့် root ဖိုင်တိုင်း။**
 >
-> ကုဒ်ဘေ့စ်ပတ်ပတ်လည်တွင် သင့်လမ်းကြောင်းကိုရှာဖွေရန် ဤမြေပုံကိုသုံးပါ၊ ထို့နောက် သီးခြားစာရွက်စာတမ်းများဆီသို့ လင့်ခ်များကို လိုက်နာပါ။ အထက်ပါရက်စွဲတွင် ဖိုင်အရေအတွက်များကို `git ls-files` ဖြင့် တိုင်းတာသည်။ ၎င်းတို့သည် ထုတ်ဝေမှုတိုင်းလိုလိုတွင် ပြောင်းလဲနေသောကြောင့် ၎င်းတို့အား အတိုင်းအတာ၏ အမိန့်အဖြစ် သဘောထားပါ။
+> ကုဒ်ဘေ့စ်ပတ်ပတ်လည်တွင် သင့်လမ်းကြောင်းကိုရှာဖွေရန် ဤမြေပုံကိုသုံးပါ၊ ထို့နောက် သီးခြားစာရွက်စာတမ်းများဆီသို့ လင့်ခ်များကို လိုက်နာပါ။ ဖိုင်အရေအတွက်များသည် `git ls-files` မှ ဆင်းသက်လာပြီး ထုတ်ဝေမှုတိုင်းလိုလိုတွင် ပြောင်းလဲပါသည်။ သူတို့ကို ပြင်းအားအမိန့်အဖြစ် သဘောထားပါ။
 
 ## ထိပ်တန်းသစ်ပင်
 
@@ -36,7 +36,7 @@ OmniRoute/
 └── (root files — see below)
 ```
 
-ဒေသန္တရ၊ ထုတ်လုပ်လိုက်သော သို့မဟုတ် သီးသန့်လမ်းကြောင်းများ (အားလုံးသည် လျစ်လျူရှုထားသော၊ မည်သည့်အခါမျှ မကျူးလွန်ဖူး၊ နောက်ထပ်ဖော်ပြမထားသော)
+ဒေသန္တရ၊ ထုတ်လုပ်ထားသော သို့မဟုတ် သီးသန့်လမ်းကြောင်းများ (အားလုံးသည် လျစ်လျူရှုထားသော၊ မည်သည့်အခါမျှ မကျူးလွန်ဖူး၊ နောက်ထပ်ဖော်ပြမထားသော)
 
 ```
 node_modules/            # npm dependencies
@@ -413,7 +413,7 @@ open-sse/
 
 ## `scripts/` — တည်ဆောက်ခြင်း၊ ဂိတ်များနှင့်ကိရိယာတန်ဆာပလာများ
 
-ခြေရာခံထားသော ဖိုင် ၄၃၅ ခန့်။ script အသစ်များသည် `AGENTS.md` မှခွင့်ပြုထားသော ဖိုင်တွဲခွဲများထဲမှ တစ်ခုသို့ ရောက်သွားသည် . one-off code သည် `scripts/ad-hoc/` ဖြင့်သွားပါသည်။
+ခြေရာခံ ဖိုင်ပေါင်း ၄၃၅ ခန့်။ script အသစ်များသည် `AGENTS.md` မှခွင့်ပြုထားသော ဖိုင်တွဲခွဲများထဲမှ တစ်ခုသို့ ရောက်သွားသည် . one-off code သည် `scripts/ad-hoc/` ဖြင့်သွားပါသည်။
 
 ```
 scripts/
@@ -454,22 +454,23 @@ scripts/
 | ဇာတ်ညွှန်း                                                          | ရည်ရွယ်ချက်                                                                                                         |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` အပြေးသမား                                                                               |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.js သီးသန့်တည်ဆောက်မှု)                                                                        |
+| `build/build-next-isolated.mjs`                                     | `npm run build` နှင့် `npm run build:fast` တွင် မူရင်းမှီခိုမှုစစ်ဆေးပြီးနောက် Next.js တည်ဆောက်ပါ။                  |
+| `build/colocate-standalone.mjs`                                     | Next.js အောင်မြင်ပြီးနောက် `npm run build` တွင် သီးသန့်လုပ်သားများကို အစုအစည်းများ စုစည်းပါ။                        |
 | `build/prepublish.ts`                                               | `npm run build:cli`: npm `dist/` ကို စုစည်းသည်။                                                                     |
 | `build/postinstall.mjs`                                             | npm `postinstall` ချိတ်                                                                                             |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                                        |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` ( PROVIDER_REFERENCE.md ကို ပြန်ထုတ်သည်)                                           |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` ( `src/app/docs/lib/openapi.generated.ts` ကို ထုတ်ပေးသည်)                                           |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` ( `src/app/docs/lib/openapi.generated.ts` ကို ထုတ်ပေးသည်)                                      |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (ဒေါ့စ်ကြေးမုံ)                                                                                  |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                                           |
 | `release/aggregate-changelog.mjs`                                   | `changelog.d/` အပိုင်းအစများကို `CHANGELOG.md` သို့ ခေါက်သည်။                                                       |
 | `check/check-fabricated-docs.mjs`                                   | `npm run check:fabricated-docs` (doc တိကျမှုဂိတ်)                                                                   |
 | `check/check-tracked-artifacts.mjs`                                 | `npm run check:tracked-artifacts` (ခြေရာခံထားသော root `_*` လမ်းကြောင်းများကိုပိတ်ဆို့သည်)                           |
-| `quality/check-quality-ratchet.mjs`                                 | `npm run quality:ratchet` ( `config/quality/` နှင့်ဆန့်ကျင်ဘက် မက်ထရစ်လက်တံ)                                        |
+| `quality/check-quality-ratchet.mjs`                                 | `npm run quality:ratchet` ( `config/quality/` နှင့် မက်ထရစ်လက်တံ)                                                   |
 | `dev/run-playwright-tests.mjs`                                      | `npm run test:e2e`                                                                                                  |
 | `dev/run-protocol-clients-tests.mjs`, `dev/run-ecosystem-tests.mjs` | `npm run test:protocols:e2e`, `npm run test:ecosystem`                                                              |
 | `dev/new-worktree.sh`                                               | သီးခြားဖွံ့ဖြိုးတိုးတက်မှု worktree — ဖန်တီးပြီး [WORKTREE_ISOLATION.md ကို](../ops/WORKTREE_ISOLATION.md) ကြည့်ပါ။ |
-| `dev/sync-ui-kit.sh`                                                | `packages/ui-kit/src` ကို ပင်ထိုးထားသော အထက်ပိုင်းကွန်မန့်တစ်ခုသို့ ချိန်ကိုက်သည်။                                  |
+| `dev/sync-ui-kit.sh`                                                | ပင်ထိုးထားသော အထက်ပိုင်းကွန်မန့်တစ်ခုသို့ `packages/ui-kit/src` ကို စင့်ခ်လုပ်သည်။                                  |
 
 ဂိတ်စာရင်းနှင့် မူဝါဒများ- [QUALITY_GATES.md](QUALITY_GATES.md).
 

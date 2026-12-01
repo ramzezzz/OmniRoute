@@ -4,9 +4,9 @@
 
 ---
 
-> **எங்கு வாழ்கிறது: கண்காணிக்கப்பட்ட ஒவ்வொரு உயர்மட்ட கோப்பகமும் ரூட் கோப்பும், ஒரு வரி நோக்கத்துடன்.** கடைசியாக புதுப்பிக்கப்பட்டது: 2026-11-13 (OmniRoute v3.8.54)
+> **எங்கு வாழ்கிறது: கண்காணிக்கப்பட்ட ஒவ்வொரு உயர்மட்ட கோப்பகம் மற்றும் ரூட் கோப்பு, ஒரு வரி நோக்கத்துடன்.**
 >
-> கோட்பேஸைச் சுற்றி உங்கள் வழியைக் கண்டறிய இந்த வரைபடத்தைப் பயன்படுத்தவும், பின்னர் பிரத்யேக ஆவணங்களுக்கான இணைப்புகளைப் பின்பற்றவும். கோப்பு எண்ணிக்கைகள் மேலே உள்ள தேதியில் `git ls-files` உடன் அளவிடப்பட்டன. ஏறக்குறைய ஒவ்வொரு வெளியீட்டிலும் அவை மாறுகின்றன, எனவே அவற்றை அளவின் வரிசைகளாகக் கருதுகின்றன.
+> கோட்பேஸைச் சுற்றி உங்கள் வழியைக் கண்டறிய இந்த வரைபடத்தைப் பயன்படுத்தவும், பின்னர் பிரத்யேக ஆவணங்களுக்கான இணைப்புகளைப் பின்பற்றவும். கோப்பு எண்ணிக்கை `git ls-files` இலிருந்து வருகிறது மற்றும் கிட்டத்தட்ட ஒவ்வொரு வெளியீட்டிலும் மாறுகிறது. அவற்றை அளவின் கட்டளைகளாகக் கருதுங்கள்.
 
 ## மேல் நிலை மரம்
 
@@ -454,12 +454,13 @@ scripts/
 | ஸ்கிரிப்ட்                                                          | நோக்கம்                                                                                                                   |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` ரன்னர்                                                                                        |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.js தனித்த உருவாக்கம்)                                                                               |
+| `build/build-next-isolated.mjs`                                     | `npm run build` மற்றும் `npm run build:fast` இல் நேட்டிவ் சார்பு சரிபார்த்த பிறகு Next.js உருவாக்குகிறது                  |
+| `build/colocate-standalone.mjs`                                     | `npm run build` இல் Next.js வெற்றியடைந்த பிறகு, தனித்தனியான தொழிலாளர்களை மூட்டையாக்குகிறது                                |
 | `build/prepublish.ts`                                               | `npm run build:cli`: npm `dist/` ஐ அசெம்பிள் செய்கிறது                                                                    |
 | `build/postinstall.mjs`                                             | npm `postinstall` கொக்கி                                                                                                  |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                                              |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` ( PROVIDER_REFERENCE.md ஐ மீண்டும் உருவாக்குகிறது)                                       |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` ( `src/app/docs/lib/openapi.generated.ts` ஐ உருவாக்குகிறது)                                               |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` ( `src/app/docs/lib/openapi.generated.ts` ஐ உருவாக்குகிறது)                                          |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (டாக்ஸ் கண்ணாடிகள்)                                                                                    |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                                                 |
 | `release/aggregate-changelog.mjs`                                   | `changelog.d/` துண்டுகளை `CHANGELOG.md` ஆக மடிக்கிறது                                                                     |

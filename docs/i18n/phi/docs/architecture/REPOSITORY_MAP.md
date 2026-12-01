@@ -4,9 +4,9 @@
 
 ---
 
-> **Ano ang naninirahan kung saan: bawat sinusubaybayang nangungunang antas na direktoryo at root file, na may layuning isang linya.** Huling na-update: 2026-11-13 (OmniRoute v3.8.54)
+> **Ano ang naninirahan kung saan: bawat sinusubaybayang nangungunang antas na direktoryo at root file, na may layuning isang linya.**
 >
-> Gamitin ang mapang ito upang mahanap ang iyong paraan sa paligid ng codebase, pagkatapos ay sundin ang mga link sa mga nakalaang doc. Sinukat ang mga bilang ng file gamit ang `git ls-files` sa petsa sa itaas. Nagbabago sila sa halos bawat paglabas, kaya ituring sila bilang mga order ng magnitude.
+> Gamitin ang mapang ito upang hanapin ang iyong paraan sa paligid ng codebase, pagkatapos ay sundin ang mga link sa mga nakalaang doc. Ang mga bilang ng file ay nagmumula sa `git ls-files` at nagbabago sa halos bawat paglabas. Tratuhin ang mga ito bilang mga order ng magnitude.
 
 ## Puno ng pinakamataas na antas
 
@@ -451,25 +451,26 @@ scripts/
 
 Madalas na ginagamit na mga entry point:
 
-| Script                                                              | Layunin                                                                                                                 |
-| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` runner                                                                                      |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.js standalone na build)                                                                           |
-| `build/prepublish.ts`                                               | `npm run build:cli`: tinitipon ang npm `dist/`                                                                          |
-| `build/postinstall.mjs`                                             | npm `postinstall` hook                                                                                                  |
-| `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                                            |
-| `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` (muling bumubuo PROVIDER_REFERENCE.md)                                                 |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` (bumubuo ng `src/app/docs/lib/openapi.generated.ts`)                                                    |
-| `i18n/run-translation.mjs`                                          | `npm run i18n:run` (mga salamin ng doc)                                                                                 |
-| `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                                               |
-| `release/aggregate-changelog.mjs`                                   | Tinupi ang mga `changelog.d/` fragment sa `CHANGELOG.md`                                                                |
-| `check/check-fabricated-docs.mjs`                                   | `npm run check:fabricated-docs` (gate ng katumpakan ng doc)                                                             |
-| `check/check-tracked-artifacts.mjs`                                 | `npm run check:tracked-artifacts` (bina-block ang mga sinusubaybayang root `_*` path)                                   |
-| `quality/check-quality-ratchet.mjs`                                 | `npm run quality:ratchet` (metric ratchet laban sa `config/quality/`)                                                   |
-| `dev/run-playwright-tests.mjs`                                      | `npm run test:e2e`                                                                                                      |
-| `dev/run-protocol-clients-tests.mjs`, `dev/run-ecosystem-tests.mjs` | `npm run test:protocols:e2e`, `npm run test:ecosystem`                                                                  |
-| `dev/new-worktree.sh`                                               | Lumilikha ng isang nakahiwalay na worktree ng pag-unlad — tingnan [WORKTREE_ISOLATION.md](../ops/WORKTREE_ISOLATION.md) |
-| `dev/sync-ui-kit.sh`                                                | Sini-sync `packages/ui-kit/src` sa isang naka-pin na upstream commit                                                    |
+| Script                                                              | Layunin                                                                                                         |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` runner                                                                              |
+| `build/build-next-isolated.mjs`                                     | Bumubuo ng Next.js pagkatapos ng native dependency check sa `npm run build` at `npm run build:fast`             |
+| `build/colocate-standalone.mjs`                                     | Bini-bundle ang mga standalone na manggagawa pagkatapos magtagumpay ang Next.js sa `npm run build`              |
+| `build/prepublish.ts`                                               | `npm run build:cli`: tinitipon ang npm `dist/`                                                                  |
+| `build/postinstall.mjs`                                             | npm `postinstall` hook                                                                                          |
+| `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                                    |
+| `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` (muling bumubuo PROVIDER_REFERENCE.md)                                         |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` (bumubuo ng `src/app/docs/lib/openapi.generated.ts`)                                       |
+| `i18n/run-translation.mjs`                                          | `npm run i18n:run` (mga salamin ng doc)                                                                         |
+| `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                                       |
+| `release/aggregate-changelog.mjs`                                   | Tinupi ang mga `changelog.d/` fragment sa `CHANGELOG.md`                                                        |
+| `check/check-fabricated-docs.mjs`                                   | `npm run check:fabricated-docs` (gate ng katumpakan ng doc)                                                     |
+| `check/check-tracked-artifacts.mjs`                                 | `npm run check:tracked-artifacts` (bina-block ang mga sinusubaybayang root `_*` path)                           |
+| `quality/check-quality-ratchet.mjs`                                 | `npm run quality:ratchet` (metric ratchet laban sa `config/quality/`)                                           |
+| `dev/run-playwright-tests.mjs`                                      | `npm run test:e2e`                                                                                              |
+| `dev/run-protocol-clients-tests.mjs`, `dev/run-ecosystem-tests.mjs` | `npm run test:protocols:e2e`, `npm run test:ecosystem`                                                          |
+| `dev/new-worktree.sh`                                               | Gumagawa ng nakahiwalay na development worktree — tingnan [WORKTREE_ISOLATION.md](../ops/WORKTREE_ISOLATION.md) |
+| `dev/sync-ui-kit.sh`                                                | Sini-sync `packages/ui-kit/src` sa isang naka-pin na upstream commit                                            |
 
 Imbentaryo ng gate at mga patakaran: [QUALITY_GATES.md](QUALITY_GATES.md).
 

@@ -4,9 +4,9 @@
 
 ---
 
-> **Ինչն է ապրում, որտեղ. յուրաքանչյուր հետևված վերին մակարդակի գրացուցակ և արմատային ֆայլ՝ մեկ տողով:** Վերջին թարմացումը՝ 2026-11-13 (OmniRoute v3.8.54)
+> **Ինչն է ապրում, որտեղ. յուրաքանչյուր հետևված վերին մակարդակի գրացուցակ և արմատային ֆայլ՝ մեկ տողով նախատեսված նպատակներով:**
 >
-> Օգտագործեք այս քարտեզը՝ ձեր ճանապարհը գտնելու կոդերի բազայի շուրջ, այնուհետև հետևեք հատուկ փաստաթղթերի հղումներին: Ֆայլերի քանակը չափվել է `git ls-files` ով վերը նշված ամսաթվին: Նրանք փոխվում են գրեթե յուրաքանչյուր թողարկման հետ, այնպես որ նրանց վերաբերվեք որպես մեծության կարգերի:
+> Օգտագործեք այս քարտեզը՝ ձեր ճանապարհը գտնելու կոդերի բազայի շուրջ, այնուհետև հետևեք հատուկ փաստաթղթերի հղումներին: Ֆայլերի քանակը գալիս է `git ls-files` ից և փոխվում է գրեթե յուրաքանչյուր թողարկման հետ: Վերաբերվեք նրանց որպես մեծության կարգերի:
 
 ## Վերին մակարդակի ծառ
 
@@ -411,7 +411,7 @@ open-sse/
 
 ---
 
-## `scripts/` — կառուցում, դարպասներ և գործիքավորում
+## `scripts/` — շինություն, դարպասներ և գործիքներ
 
 Մոտ 435 հետևված ֆայլ: Նոր սկրիպտները գնում են `AGENTS.md` կողմից թույլատրված ենթաթղթապանակներից մեկում; միանվագ կոդը մտնում է `scripts/ad-hoc/` ում:
 
@@ -454,12 +454,13 @@ scripts/
 | Սցենար                                                              | Նպատակը                                                                                                       |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` վազող                                                                             |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.js ինքնուրույն կառուցում)                                                               |
+| `build/build-next-isolated.mjs`                                     | Կառուցում է Next.js `npm run build` ում և `npm run build:fast` ում բնիկ կախվածության ստուգումից հետո          |
+| `build/colocate-standalone.mjs`                                     | Փաթեթավորում է ինքնուրույն աշխատողներին այն բանից հետո, երբ Next.js հաջողության է հասնում `npm run build` ում |
 | `build/prepublish.ts`                                               | `npm run build:cli`: հավաքում է npm `dist/` ը                                                                 |
 | `build/postinstall.mjs`                                             | npm `postinstall` կեռիկ                                                                                       |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                                  |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` (վերականգնում է PROVIDER_REFERENCE.md)                                       |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` (առաջացնում է `src/app/docs/lib/openapi.generated.ts`)                                        |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` (առաջացնում է `src/app/docs/lib/openapi.generated.ts`)                                   |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (փաստաթղթերի հայելիներ)                                                                    |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                                     |
 | `release/aggregate-changelog.mjs`                                   | Ծալում է `changelog.d/` բեկորները `CHANGELOG.md`                                                              |

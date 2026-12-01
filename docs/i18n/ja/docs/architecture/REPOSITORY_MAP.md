@@ -4,9 +4,9 @@
 
 ---
 
-> **何がどこに存在するか: 追跡されたすべての最上位ディレクトリとルート ファイル。目的は 1 行です。**最終更新日: 2026-11-13 (OmniRoute v3.8.54)
+> **何がどこに存在するか: 追跡されたすべての最上位ディレクトリとルート ファイル。目的は 1 行です。**
 >
-> このマップを使用してコードベースを参照し、専用ドキュメントへのリンクをたどります。ファイル数は、上記の日付に`git ls-files`を使用して測定されました。これらはほぼリリースごとに変更されるため、桁違いとして扱います。
+> このマップを使用してコードベースを参照し、専用ドキュメントへのリンクをたどります。ファイル数は`git ls-files`から取得され、ほぼすべてのリリースで変更されます。それらを桁違いのものとして扱います。
 
 ## 最上位ツリー
 
@@ -413,7 +413,7 @@ open-sse/
 
 ## `scripts/` —ビルド、ゲート、ツール
 
-約 435 個の追跡ファイル。新しいスクリプトは、 `AGENTS.md`で許可されているサブフォルダーの 1 つに入れられます。一回限りのコードは`scripts/ad-hoc/`に入ります。
+約 435 個の追跡ファイル。新しいスクリプトは、 `AGENTS.md`によって許可されているサブフォルダーの 1 つに配置されます。一回限りのコードは`scripts/ad-hoc/`に入ります。
 
 ```
 scripts/
@@ -454,12 +454,13 @@ scripts/
 | スクリプト                                                          | 目的                                                                                                             |
 | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start`ランナー                                                                              |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.jsスタンドアロン ビルド)                                                                   |
+| `build/build-next-isolated.mjs`                                     | `npm run build`および`npm run build:fast`でのネイティブ依存関係チェックの後にNext.jsビルドします。               |
+| `build/colocate-standalone.mjs`                                     | Next.js `npm run build`で成功した後、スタンドアロン ワーカーをバンドルします                                     |
 | `build/prepublish.ts`                                               | `npm run build:cli`: npm `dist/`をアセンブルします                                                               |
 | `build/postinstall.mjs`                                             | npm `postinstall`フック                                                                                          |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                                     |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` ( PROVIDER_REFERENCE.md を再生成)                                               |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` ( `src/app/docs/lib/openapi.generated.ts`を生成)                                                 |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` ( `src/app/docs/lib/openapi.generated.ts`を生成)                                            |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (ドキュメントミラー)                                                                          |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                                        |
 | `release/aggregate-changelog.mjs`                                   | `changelog.d/`フラグメントを`CHANGELOG.md`に折りたたむ                                                           |

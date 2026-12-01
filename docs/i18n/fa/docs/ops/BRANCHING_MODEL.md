@@ -37,7 +37,7 @@ flowchart LR
 `main` شاخهٔ یکپارچهسازی روزمره نیست. PRهایی که به مقصد `main`
 باز میشوند، معمولاً پیش از ادغام باید به شاخهٔ دیگری هدایت شوند.
 
-## آزاد کردن انجماد (چرخه های موازی)
+## رها کردن انجماد (چرخه های موازی)
 
 هنگامی که یک نسخه در حال تطبیق است، یک مشکل نشانگر با عنوان `release-freeze` باز می شود. که** توسعه را متوقف نمی کند** :
 
@@ -48,7 +48,7 @@ flowchart LR
 قبل از اینکه فرض کنید شاخه مورد نظر شما قابل ادغام است، انجماد باز را بررسی کنید:
 
 ```bash
-gh issue list --repo diegosouzapw/OmniRoute --label release-freeze --state open
+gh issue list --repo cheaper-inference/OmniRoute --label release-freeze --state open
 ```
 
 مکانیک ادغام (مالک برچسب `queue` → Mergify) در [MERGE_TRAIN.md](./MERGE_TRAIN.md) مستند شده است.

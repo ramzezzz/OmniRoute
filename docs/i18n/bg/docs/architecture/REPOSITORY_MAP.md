@@ -4,9 +4,9 @@
 
 ---
 
-> **Какво живее къде: всяка проследена директория от най-високо ниво и основен файл с цел от един ред.** Последна актуализация: 2026-11-13 (OmniRoute v3.8.54)
+> **Какво живее къде: всяка проследена директория от най-високо ниво и основен файл с цел от един ред.**
 >
-> Използвайте тази карта, за да се ориентирате в кодовата база, след което следвайте връзките към съответните документи. Броят на файловете беше измерен с `git ls-files` на датата по-горе. Те се променят с почти всяко издание, така че ги третирайте като порядъци.
+> Използвайте тази карта, за да се ориентирате в кодовата база, след което следвайте връзките към съответните документи. Броят на файловете идва от `git ls-files` и се променя с почти всяко издание. Отнасяйте се към тях като към порядъци.
 
 ## Дърво от най-високо ниво
 
@@ -454,12 +454,13 @@ scripts/
 | Скрипт                                                              | Цел                                                                                                         |
 | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` бегач                                                                           |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (самостоятелна компилация Next.js )                                                         |
+| `build/build-next-isolated.mjs`                                     | Създава Next.js след естествената проверка на зависимостта в `npm run build` и `npm run build:fast`         |
+| `build/colocate-standalone.mjs`                                     | Групира самостоятелни работници, след като Next.js успее в `npm run build`                                  |
 | `build/prepublish.ts`                                               | `npm run build:cli`: сглобява npm `dist/`                                                                   |
 | `build/postinstall.mjs`                                             | npm `postinstall` кука                                                                                      |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                                |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` (регенерира PROVIDER_REFERENCE.md)                                         |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` (генерира `src/app/docs/lib/openapi.generated.ts`)                                          |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` (генерира `src/app/docs/lib/openapi.generated.ts`)                                     |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (огледала на документи)                                                                  |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                                   |
 | `release/aggregate-changelog.mjs`                                   | Сгъва `changelog.d/` фрагменти в `CHANGELOG.md`                                                             |

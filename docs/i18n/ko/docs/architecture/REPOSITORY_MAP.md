@@ -4,9 +4,9 @@
 
 ---
 
-> **어디에 사는지: 한 줄 목적으로 추적되는 모든 최상위 디렉터리 및 루트 파일.** 최종 업데이트 날짜: 2026-11-13 (OmniRoute v3.8.54)
+> **어디에 사는지: 한 줄 목적으로 추적되는 모든 최상위 디렉터리 및 루트 파일.**
 >
-> 이 지도를 사용하여 코드베이스를 탐색한 다음 전용 문서 링크를 따라가세요. 파일 개수는 위 날짜에 `git ls-files` 로 측정되었습니다. 거의 모든 릴리스마다 변경되므로 크기 순서대로 처리하십시오.
+> 이 지도를 사용하여 코드베이스를 탐색한 다음 전용 문서 링크를 따라가세요. 파일 수는 `git ls-files` 에서 가져오며 거의 모든 릴리스마다 변경됩니다. 그것들을 규모의 순서로 취급하십시오.
 
 ## 최상위 트리
 
@@ -454,12 +454,13 @@ scripts/
 | 스크립트                                                            | 목적                                                                                                     |
 | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` 러너                                                                         |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.js 독립형 빌드)                                                                    |
+| `build/build-next-isolated.mjs`                                     | `npm run build` 및 `npm run build:fast` 에서 기본 종속성 검사 후 Next.js 빌드합니다.                     |
+| `build/colocate-standalone.mjs`                                     | Next.js `npm run build` 에서 성공한 후 독립 실행형 작업자를 번들로 묶습니다.                             |
 | `build/prepublish.ts`                                               | `npm run build:cli`: npm `dist/` 어셈블합니다.                                                           |
 | `build/postinstall.mjs`                                             | npm `postinstall` 후크                                                                                   |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                             |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` ( PROVIDER_REFERENCE.md 재생성)                                         |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` ( `src/app/docs/lib/openapi.generated.ts` 생성 )                                         |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` ( `src/app/docs/lib/openapi.generated.ts` 생성 )                                    |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (문서 미러)                                                                           |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                                |
 | `release/aggregate-changelog.mjs`                                   | `changelog.d/` 조각을 `CHANGELOG.md` 로 접습니다.                                                        |

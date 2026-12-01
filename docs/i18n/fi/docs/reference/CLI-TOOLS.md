@@ -4,8 +4,6 @@
 
 ---
 
-Viimeksi päivitetty: 23.8.2026
-
 OmniRoute integroituu kolmeen CLI työkaluluokkaan, jotka on jaettu kolmelle omistetulle kojelautasivulle:
 
 | Sivu            | Reitti                  | Käsite                                                                              | Laskea          |
@@ -235,7 +233,7 @@ Uusilla `configType: "custom"` työkaluilla on omat asetukset API -reitit:
 | `POST /api/cli-tools/grok-build-settings`   | Grok Build (~/.grok/config.toml, `[model.omniroute]`)                          |
 | `POST /api/cli-tools/qwen-settings`         | Qwen koodi (`~/.qwen/settings.json` + lle oma `.env` avain)                    |
 
-Kaikki reitit käyttävät `sanitizeErrorMessage()` virhevastauksiin (kova sääntö 12).
+Kaikki reitit käyttävät `sanitizeErrorMessage()` virhevastauksiin (kova sääntö #12).
 
 ---
 

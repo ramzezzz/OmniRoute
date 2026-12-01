@@ -4,9 +4,9 @@
 
 ---
 
-> **Hva bor hvor: hver sporet topp-nivå katalog og rotfil, med en linje hensikt.** Sist oppdatert: 2026-11-13 (OmniRoute v3.8.54)
+> **Hva bor hvor: hver sporet topp-nivå katalog og rotfil, med en linje hensikt.**
 >
-> Bruk dette kartet til å finne veien rundt i kodebasen, og følg deretter koblingene til de dedikerte dokumentene. Filtall ble målt med `git ls-files` på datoen ovenfor. De endres med nesten hver utgivelse, så behandle dem som størrelsesordener.
+> Bruk dette kartet til å finne veien rundt i kodebasen, og følg deretter koblingene til de dedikerte dokumentene. Filtall kommer fra `git ls-files` og endres med nesten hver utgivelse. Behandle dem som størrelsesordener.
 
 ## Tre på toppnivå
 
@@ -454,12 +454,13 @@ Ofte brukte inngangspunkter:
 | Manus                                                               | Hensikt                                                                                              |
 | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` løper                                                                    |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.js frittstående bygg)                                                          |
+| `build/build-next-isolated.mjs`                                     | Bygger Next.js etter den opprinnelige avhengighetssjekken i `npm run build` og `npm run build:fast`  |
+| `build/colocate-standalone.mjs`                                     | Setter sammen frittstående arbeidere etter at Next.js har lykkes med `npm run build`                 |
 | `build/prepublish.ts`                                               | `npm run build:cli`: setter sammen npm `dist/`                                                       |
 | `build/postinstall.mjs`                                             | npm `postinstall` krok                                                                               |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                         |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` (regenererer PROVIDER_REFERENCE.md)                                 |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` (genererer `src/app/docs/lib/openapi.generated.ts`)                                  |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` (genererer `src/app/docs/lib/openapi.generated.ts`)                             |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (dokumentspeil)                                                                   |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                            |
 | `release/aggregate-changelog.mjs`                                   | Bretter `changelog.d/` -fragmenter til `CHANGELOG.md`                                                |

@@ -4,7 +4,7 @@
 
 ---
 
-> **Versiya:** v3.8.44** Oxirgi yangilangan:** 28.10.2026** Tomoshabinlar:** Muhandislar oʻrnatilgan xizmatlarni qoʻshish, ularga xizmat koʻrsatish yoki disk raskadrovka qilish (9Router, CLIProxyAPI, Mux, Bifrost, open-wa, LLMLingua, sing-box).
+> **Versiya:** v3.8.44** Tomoshabinlar:** Muhandislar oʻrnatilgan xizmatlarni qoʻshish, ularga xizmat koʻrsatish yoki disk raskadrovka qilish (9Router, CLIProxyAPI, Mux, Bifrost, open-wa, LLMLingua, sing-box).
 
 Oʻrnatilgan xizmatlar mahalliy oʻrnatilgan texnologik yordamchi vositalar boʻlib, OmniRoute oʻrnatadi, nazorat qiladi va birinchi darajali marshrutlash maqsadlari sifatida namoyon boʻladi. Tashqi provayderlardan (internet orqali API tugmalari orqali erishiladi) farqli o'laroq, o'rnatilgan xizmatlar OmniRoute bilan bir xil mashinada ishlaydi va orqaga qaytish orqali muloqot qiladi.
 
@@ -29,23 +29,23 @@ Oʻrnatilgan xizmatlar mahalliy oʻrnatilgan texnologik yordamchi vositalar boʻ
 
 Sakkizta xizmat o'rnatilgan:
 
-| Xizmat             | npm to'plami                      | Standart port | Maqsad                                                                                                                                                                                                                                                                                                                                 |
-| ------------------ | --------------------------------- | :-----------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **9 Router**       | `9router`                         |     20130     | OmniRoute sub-provayder sifatida foydalanishi mumkin bo'lgan AI router. Modellar `9router/{sub}/{model}` sifatida namoyon bo'ladi                                                                                                                                                                                                      |
-| **CLIProxyAPI**    | GitHub reliz ikkilik (`cliproxy`) |     8317      | Anthropic CLI auth oqimlari uchun mahalliy proksi adapter. OAuth tokenlarining amal qilish muddati tugashi bilan qayta marshrutlashni ta'minlaydi                                                                                                                                                                                      |
-| **Mux**            | `mux` (boshsiz `mux server`)      |     8322      | Mahalliy agent-orkestratsiya demoni (coder/mux). Yashash davri tomonidan boshqariladigan faqat — marshrutlash maqsadi emas ( LLM proksi-serveri yo'q).                                                                                                                                                                                 |
-| **Bifrost**        | `@maximhq/bifrost`                |     8080      | AI-shlyuz o'rni orqa tomoniga o'ting. Ishlayotganda, o'tish yo'nalishi bo'yicha avtomatik ravishda tanlanadi (`/v1/relay/`)                                                                                                                                                                                                            |
-| **Dario**          | `@askalf/dario`                   |     3456      | Klod-kod shaklidagi trafik uchun Claude-obuna proksi — alternative/failover dan CLIProxyAPI ; AOK qilingan kalit o'zining `/admin/*` OAuth boshqaruv tekisligini o'rnatuvchi `DARIO_ADMIN_TOKEN` bo'ladi                                                                                                                               |
-| **ochiq-va**       | `@open-wa/wa-automate`            |     8323      | WhatsApp Web avtomatlashtirish (Pappeteer orqali boshsiz Chromium). Marshrutlash maqsadi emas, faqat — hayot aylanishi bilan boshqariladi.                                                                                                                                                                                             |
-| **LLMLingua**      | `@atjsh/llmlingua-2`              |     20135     | Tezkor siqish yonbosh — real LLMLingua-2 ONNX modeli (JS/TS algoritmining Microsoft porti). `open-sse/services/compression/engines/llmlingua/index.ts` unga HTTP `/compress`, yonbosh ishdan bo'shatilganda jarayondagi ishchi-ipning orqa qismiga qaytadi. Hayotiy tsikl tomonidan boshqariladigan faqat — marshrutlash maqsadi emas. |
-| **qo'shiq qutisi** | GitHub reliz ikkilik (`singbox`)  |     20140     | TPROXY sidecar backing `applyTproxy()` ning transparent-proxy interception (`src/mitm/tproxy/setup.ts`). O'rnatuvchi mahkamlangan, nazorat summasi bilan tasdiqlangan versiyani yuklab oladi. Hayotiy tsikl tomonidan boshqariladigan faqat — marshrutlash maqsadi emas ( LLM proksi-serveri yo'q)                                     |
+| Xizmat             | npm to'plami                      | Standart port | Maqsad                                                                                                                                                                                                                                                                                                                                                |
+| ------------------ | --------------------------------- | :-----------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **9 Router**       | `9router`                         |     20130     | OmniRoute sub-provayder sifatida foydalanishi mumkin bo'lgan AI router. Modellar `9router/{sub}/{model}` sifatida namoyon bo'ladi                                                                                                                                                                                                                     |
+| **CLIProxyAPI**    | GitHub reliz ikkilik (`cliproxy`) |     8317      | Anthropic CLI auth oqimlari uchun mahalliy proksi adapter. OAuth tokenlarining amal qilish muddati tugashi bilan qayta marshrutlashni ta'minlaydi                                                                                                                                                                                                     |
+| **Mux**            | `mux` (boshsiz `mux server`)      |     8322      | Mahalliy agent-orkestratsiya demoni (coder/mux). Hayotiy tsikl tomonidan boshqariladigan faqat — marshrutlash maqsadi emas ( LLM proksi-serveri yo'q).                                                                                                                                                                                                |
+| **Bifrost**        | `@maximhq/bifrost`                |     8080      | AI-shlyuz o'rni orqa tomoniga o'ting. Ishlayotganda, o'tish yo'nalishi bo'yicha avtomatik ravishda tanlanadi (`/v1/relay/`)                                                                                                                                                                                                                           |
+| **Dario**          | `@askalf/dario`                   |     3456      | Klod-kod shaklidagi trafik uchun Claude-obuna proksi — alternative/failover dan CLIProxyAPI ; AOK qilingan kalit o'zining `/admin/*` OAuth boshqaruv tekisligini `DARIO_ADMIN_TOKEN` aylantiradi                                                                                                                                                      |
+| **ochiq-va**       | `@open-wa/wa-automate`            |     8323      | WhatsApp Web avtomatlashtirish (Pappeteer orqali boshsiz Chromium). Marshrutlash maqsadi emas, faqat — hayot aylanishi bilan boshqariladi.                                                                                                                                                                                                            |
+| **LLMLingua**      | `@atjsh/llmlingua-2`              |     20135     | Tezkor siqish yonbosh — real LLMLingua-2 ONNX modeli (JS/TS algoritmining Microsoft porti). `open-sse/services/compression/engines/llmlingua/index.ts` unga HTTP ustidan `/compress` jo‘natadi va yon panel o‘chirilganda jarayondagi ishchi-ipning orqa tomoniga qaytadi. Hayotiy tsikl tomonidan boshqariladigan faqat — marshrutlash maqsadi emas. |
+| **qo'shiq qutisi** | GitHub reliz ikkilik (`singbox`)  |     20140     | TPROXY sidecar backing `applyTproxy()` ning transparent-proxy interception (`src/mitm/tproxy/setup.ts`). O'rnatuvchi mahkamlangan, nazorat summasi bilan tasdiqlangan versiyani yuklab oladi. Yashash tsikli tomonidan boshqariladigan faqat — marshrutlash maqsadi emas ( LLM proksi-serversiz)                                                      |
 
 Barcha sakkizta bir xil nazorat modeliga amal qiladi:
 
 - OmniRoute ularni `DATA_DIR/services/{name}/` ostida o'rnatadi ( OmniRoute o'z `package.json` dan ajratilgan)
 - OmniRoute ularni bola jarayonlari sifatida yaratadi va nazorat qiladi
 - OmniRoute vaqtinchalik API kalitini bolaning muhitiga kiritadi va uni uzilishlarsiz aylantiradi (agar mavjud bo'lsa)
-- Barcha boshqaruv yo'llari (`/api/services/*`) mavjud**LOCAL_ONLY** — faqat orqaga qaytish orqali kirish mumkin (qattiq qoida №17)
+- Barcha boshqaruv yo'llari (`/api/services/*`) mavjud**LOCAL_ONLY** — faqat orqaga qaytish orqali kirish mumkin (qattiq qoida #17)
 
 ### Asosiy qarorlar (dizayn rejasidan)
 
@@ -211,7 +211,7 @@ vaqtda faollashganda poyga holatlarining oldini oladi.
 
 ## 4. API ma'lumotnomasi
 
-`/api/services/` ostidagi barcha marshrutlar**LOCAL_ONLY** (faqat orqaga qaytish, qattiq qoida №17). Orqaga qaytarilmaydigan so'rovlar autentlik tokenidan qat'iy nazar `403 LOCAL_ONLY` oladi.
+`/api/services/` ostidagi barcha marshrutlar**LOCAL_ONLY** (faqat orqaga qaytish, qattiq qoida #17). Orqaga qaytarilmaydigan so'rovlar autentlik tokenidan qat'iy nazar `403 LOCAL_ONLY` oladi.
 
 ### 4.1 9Marshrutizatorning oxirgi nuqtalari (11 marshrut)
 
@@ -238,7 +238,7 @@ npm dan 9Routerni o'rnating. O'z `package.json` va `node_modules/` bilan `DATA_D
 | `409`  | Allaqachon o'rnatilmoqda (qulflangan)                                       |
 | `500`  | npm o'rnatish muvaffaqiyatsiz tugadi — do'stona xato uchun `message` qarang |
 
-**Eslatmalar:** `execFile('npm', [...])` — qobiqsiz, interpolyatsiyasiz (qattiq qoida # 13) foydalanadi. EACCES xatolar do'stona xabarlar sifatida paydo bo'ladi.
+**Eslatmalar:** `execFile('npm', [...])` — qobiqsiz, interpolyatsiyasiz (qattiq qoida #13) foydalanadi. EACCES xatolar do'stona xabarlar sifatida paydo bo'ladi.
 
 ---
 
@@ -252,7 +252,7 @@ npm dan 9Routerni o'rnating. O'z `package.json` va `node_modules/` bilan `DATA_D
 
 | Status | Tavsif                                                                    |
 | ------ | ------------------------------------------------------------------------- |
-| `200`  | `ServiceStatus` obyekti (quyidagi sxemaga qarang)                         |
+| `200`  | `ServiceStatus` ob'ekti (quyidagi sxemaga qarang)                         |
 | `409`  | 9Router o'rnatilmagan (`status: "not_installed"`)                         |
 | `503`  | Boshlash muvaffaqiyatsiz tugadi ( — jarayon xatosi `lastError` ga qarang) |
 
@@ -369,7 +369,7 @@ Birlashtirilgan jonli + DB holatini qaytaradi, shu jumladan versiya metamaʼlumo
 
 #### `POST /api/services/9router/auto-start`
 
-Avtomatik ishga tushirish belgisini o'zgartiring. Qachon `enabled: true`, xizmat keyingi safar OmniRoute yuklanganda avtomatik ravishda ishga tushadi (agar xizmat o'rnatilgan bo'lsa).
+Avtomatik ishga tushirish belgisini o'zgartiring. Qachon `enabled: true`, xizmat keyingi safar OmniRoute yuklanganda avtomatik ravishda boshlanadi (agar xizmat o'rnatilgan bo'lsa).
 
 **So'rov organi:**
 
@@ -486,7 +486,7 @@ open-wa (`@open-wa/wa-automate`) WhatsApp Web-ni avtomatlashtirish uchun boshsiz
 | ------ | --------------------------------- | ----------------------------------------------------------- |
 | `POST` | `/api/services/openwa/install`    | Open-wa-ni npm (`@open-wa/wa-automate`) dan o'rnating       |
 | `POST` | `/api/services/openwa/start`      | 8323-portda open-wa-ni ishga tushiring (standart)           |
-| `POST` | `/api/services/openwa/stop`       | Ochiq-oydin to'xtating                                      |
+| `POST` | `/api/services/openwa/stop`       | Ochig'ini to'xtating                                        |
 | `POST` | `/api/services/openwa/restart`    | Open-wa-ni qayta ishga tushiring                            |
 | `POST` | `/api/services/openwa/update`     | Yangi versiyaga yangilang                                   |
 | `GET`  | `/api/services/openwa/status`     | Jonli + DB holati                                           |
@@ -537,7 +537,7 @@ sing-box has the same endpoint shape as Mux — no `rotate-key` route, no API ke
 | `POST` | `/api/services/singbox/auto-restart-adopted` | Qabul qilingan (oldindan mavjud) jarayon uchun avtomatik qayta ishga tushirishni yoqing |
 | `GET`  | `/api/services/singbox/logs`                 | SSE log tail (umumiy `[name]/logs` dinamik marshrut orqali)                             |
 
-**TPROXY simlari:** `ensureSingboxTproxy()` (`src/mitm/tproxy/setup.ts`) `config.json` yozadi va `applyTproxy()` TPROXY xavfsizlik devori qoidalarini o‘rnatishdan oldin nazoratchini ishga tushiradi. Agar nazoratchi yo'qolgan bo'lsa yoki `running` ga erisha olmasa, u endi xatolik darajasida jurnalga kiradi (noto'g'rilikni indamay yutib yuborish o'rniga), operator TPROXY qoidalari ularning orqasida ishlaydigan tinglovchisiz qo'llanilganligini aytishi mumkin.
+**TPROXY simlari:** `ensureSingboxTproxy()` (`src/mitm/tproxy/setup.ts`) `config.json` yozadi va `applyTproxy()` TPROXY xavfsizlik devori qoidalarini o‘rnatishdan oldin nazoratchini ishga tushiradi. Agar nazoratchi yo'qolgan bo'lsa yoki `running` ga erisha olmasa, u endi xatolik darajasida (noto'g'rilikni indamay yutib yuborishdan ko'ra) jurnalga kiradi, shuning uchun operator TPROXY qoidalari ularning orqasida ishlaydigan tinglovchisiz qo'llanilganligini aytishi mumkin.
 
 ---
 
@@ -557,9 +557,7 @@ Bu proksi:
 - Javobdan `set-cookie`, `content-security-policy`, `x-frame-options`, `cross-origin-*` chiziqlari
 - `<base href>` kiritish va mutlaq yo'llarni normallashtirish uchun HTML javoblarini qayta yozadi (`/foo` → `/dashboard/.../embed/foo`)
 
-O'rnatilgan asboblar paneli uchun WebSocket yangilanishlari maxsus portdagi yordamchi server tomonidan amalga oshiriladi ( `src/lib/services/embedWsProxy.ts` ga qarang).
-
-Har bir yangilash tunnel ochilishidan oldin ruxsat etiladi, HTTP oʻrnatish marshruti bilan bir xil qoidalar: peer teskari proksi yoʻnaltiruvchi sarlavhasiz orqa aylana boʻlishi kerak, `Origin` brauzeri asboblar panelida boʻlishi kerak (`LIVE_WS_ALLOWED_ORIGINS` / `LIVE_WS_ALLOWED_HOSTS` orqaga qaytarish sukut boʻyicha sozlamalarni kengaytiradi) va qoʻngʻiroq qiluvchiga asboblar paneli seansi yoki boshqaruv panelini oʻchirib boʻlmaydigan API kerak boʻladi.
+O'rnatilgan asboblar paneli uchun WebSocket yangilanishlari maxsus portdagi yordamchi server tomonidan amalga oshiriladi ( `src/lib/services/embedWsProxy.ts` ga qarang). Tunnel ochilishidan oldin har bir yangilash HTTP kiritish marshruti bilan bir xil qoidalarga amal qilgan holda ruxsat etiladi: peer teskari proksi yo‘naltiruvchi sarlavhasiz orqaga qaytish bo‘lishi kerak, `Origin` brauzeri asboblar panelining kelib chiqishi bo‘lishi kerak (`LIVE_WS_ALLOWED_ORIGINS` / `LIVE_WS_ALLOWED_HOSTS` orqaga qaytarish standart sozlamalarini kengaytiradi) va qo‘ng‘iroq qiluvchiga boshqaruv paneli seansi yoki boshqaruv panelisiz API discope kerak.
 
 **Xavfsizlik:** O'rnatish proksi-marshrutlari `LOCAL_ONLY_API_PREFIXES` bo'yicha tasniflanadi va ularga faqat orqaga qaytish orqali kirish mumkin. Cloudflare/Ngrok tunnel orqali JWT olgan tajovuzkor o'rnatilgan xizmatlarga proksi-server o'tkaza olmaydi.
 

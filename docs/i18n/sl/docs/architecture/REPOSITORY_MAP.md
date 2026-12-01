@@ -4,9 +4,9 @@
 
 ---
 
-> **Kaj živi kje: vsak sledeni imenik najvišje ravni in korenska datoteka z namenom ene vrstice.** Zadnja posodobitev: 2026-11-13 (OmniRoute v3.8.54)
+> **Kaj živi kje: vsak sledeni imenik najvišje ravni in korenska datoteka z namenom ene vrstice.**
 >
-> Uporabite ta zemljevid, da se poiščete po zbirki kode, nato sledite povezavam do namenskih dokumentov. Število datotek je bilo izmerjeno z `git ls-files` na zgornji datum. Spreminjajo se s skoraj vsako izdajo, zato jih obravnavajte kot redove velikosti.
+> Uporabite ta zemljevid, da se poiščete po zbirki kode, nato sledite povezavam do namenskih dokumentov. Število datotek prihaja iz `git ls-files` in se spreminja s skoraj vsako izdajo. Obravnavajte jih kot redove velikosti.
 
 ## Drevo najvišje ravni
 
@@ -454,12 +454,13 @@ Pogosto uporabljene vstopne točke:
 | Skripta                                                             | Namen                                                                                                   |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` tekač                                                                       |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (samostojna zgradba Next.js )                                                           |
+| `build/build-next-isolated.mjs`                                     | Zgradi Next.js po izvornem preverjanju odvisnosti v `npm run build` in `npm run build:fast`             |
+| `build/colocate-standalone.mjs`                                     | Združi samostojne delavce, potem ko Next.js uspe v `npm run build`                                      |
 | `build/prepublish.ts`                                               | `npm run build:cli`: sestavi npm `dist/`                                                                |
 | `build/postinstall.mjs`                                             | kavelj npm `postinstall`                                                                                |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                            |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` (regenerira PROVIDER_REFERENCE.md)                                     |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` (generira `src/app/docs/lib/openapi.generated.ts`)                                      |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` (generira `src/app/docs/lib/openapi.generated.ts`)                                 |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (ogledala dokumentov)                                                                |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                               |
 | `release/aggregate-changelog.mjs`                                   | Zloži fragmente `changelog.d/` v `CHANGELOG.md`                                                         |

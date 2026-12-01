@@ -4,9 +4,9 @@
 
 ---
 
-> **Mis kus elab: iga jälgitav tippkataloog ja juurfail üherealise eesmärgiga.** Viimati värskendatud: 2026-11-13 (OmniRoute v3.8.54)
+> **Mis kus elab: iga jälgitav tippkataloog ja juurfail üherealise eesmärgiga.**
 >
-> Kasutage seda kaarti koodibaasis orienteerumiseks, seejärel järgige spetsiaalsete dokumentide linke. Failide arvu mõõdeti ülaltoodud kuupäeval `git ls-files`. Need muutuvad peaaegu iga väljalaskega, seega käsitlege neid suurusjärkudena.
+> Kasutage seda kaarti koodibaasis orienteerumiseks, seejärel järgige spetsiaalsete dokumentide linke. Failide arv pärineb `git ls-files` ja muutub peaaegu iga väljalasega. Käsitle neid suurusjärkudena.
 
 ## Tipptasemel puu
 
@@ -36,7 +36,7 @@ OmniRoute/
 └── (root files — see below)
 ```
 
-Kohalikud, loodud või privaatsed teed (kõiki eiratud, kunagi sidumata, täpsemalt kirjeldamata):
+Kohalikud, loodud või privaatsed teed (kõiki eiratud, mitte kunagi sidumata, täpsemalt kirjeldamata):
 
 ```
 node_modules/            # npm dependencies
@@ -413,7 +413,7 @@ Vt [CLI-TOOLS.md](../reference/CLI-TOOLS.md) ja [CLI-COMPANION.md](../guides/CLI
 
 ## `scripts/` — ehitus, väravad ja tööriistad
 
-Umbes 435 jälgitud faili. Uued skriptid lähevad ühte `AGENTS.md` poolt lubatud alamkaustadest; ühekordne kood läheb `scripts/ad-hoc/` sse.
+Umbes 435 jälgitud faili. Uued skriptid lähevad ühte `AGENTS.md` lubatud alamkaustadest; ühekordne kood läheb `scripts/ad-hoc/` sse.
 
 ```
 scripts/
@@ -454,12 +454,13 @@ Sageli kasutatavad sisenemispunktid:
 | Skript                                                              | Eesmärk                                                                                   |
 | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` jooksja                                                       |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.js eraldiseisev konstruktsioon)                                     |
+| `build/build-next-isolated.mjs`                                     | Ehitab Next.js pärast algse sõltuvuse kontrolli `npm run build` ja `npm run build:fast`   |
+| `build/colocate-standalone.mjs`                                     | Pakub eraldiseisvad töötajad pärast seda, kui Next.js õnnestub `npm run build`            |
 | `build/prepublish.ts`                                               | `npm run build:cli`: paneb kokku npm `dist/`                                              |
 | `build/postinstall.mjs`                                             | npm `postinstall` konks                                                                   |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                              |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` (regenereerib PROVIDER_REFERENCE.md)                     |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` (genereerib `src/app/docs/lib/openapi.generated.ts`)                      |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` (genereerib `src/app/docs/lib/openapi.generated.ts`)                 |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (dokumendi peeglid)                                                    |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                 |
 | `release/aggregate-changelog.mjs`                                   | Voldib `changelog.d/` killud `CHANGELOG.md`                                               |

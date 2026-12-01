@@ -4,9 +4,9 @@
 
 ---
 
-> **რა ცხოვრობს სად: ყოველი თვალყურის დევნება უმაღლესი დონის დირექტორია და root ფაილი, ერთი ხაზის დანიშნულებით.** ბოლო განახლება: 2026-11-13 (OmniRoute v3.8.54)
+> **რა ცხოვრობს სად: ყოველი თვალყურის დევნება უმაღლესი დონის დირექტორია და root ფაილი, ერთი ხაზის დანიშნულებით.**
 >
-> გამოიყენეთ ეს რუკა, რათა იპოვოთ თქვენი გზა კოდების ბაზაზე, შემდეგ მიჰყევით სპეციალურ დოკუმენტებს. ფაილების რაოდენობა გაიზომა `git ls-files` ით ზემოთ მოცემულ თარიღში. ისინი იცვლებიან თითქმის ყოველი გამოშვებით, ამიტომ მოექეცით მათ, როგორც მასშტაბების ბრძანებებს.
+> გამოიყენეთ ეს რუკა, რათა იპოვოთ თქვენი გზა კოდების ბაზის გარშემო, შემდეგ მიჰყევით გამოყოფილი დოკუმენტების ბმულებს. ფაილების რაოდენობა მოდის `git ls-files` დან და იცვლება თითქმის ყოველი გამოშვებით. მოექეცით მათ, როგორც სიდიდის ბრძანებებს.
 
 ## ზედა დონის ხე
 
@@ -454,12 +454,13 @@ scripts/
 | სკრიპტი                                                             | მიზანი                                                                                                   |
 | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` მორბენალი                                                                    |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (Next.js დამოუკიდებელი აშენება)                                                          |
+| `build/build-next-isolated.mjs`                                     | აშენებს Next.js მშობლიური დამოკიდებულების შემოწმების შემდეგ `npm run build` და `npm run build:fast` ში   |
+| `build/colocate-standalone.mjs`                                     | აგროვებს დამოუკიდებელ მუშაკებს მას შემდეგ, რაც Next.js წარმატებას მიაღწევს `npm run build` ში            |
 | `build/prepublish.ts`                                               | `npm run build:cli`: აწყობს npm `dist/`                                                                  |
 | `build/postinstall.mjs`                                             | npm `postinstall` hook                                                                                   |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                             |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` (აღადგენს PROVIDER_REFERENCE.md)                                        |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` (აწარმოებს `src/app/docs/lib/openapi.generated.ts`)                                      |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` (აწარმოებს `src/app/docs/lib/openapi.generated.ts`)                                 |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (დოკუმენტების სარკეები)                                                               |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                                |
 | `release/aggregate-changelog.mjs`                                   | აკეცავს `changelog.d/` ფრაგმენტებს `CHANGELOG.md` ში                                                     |

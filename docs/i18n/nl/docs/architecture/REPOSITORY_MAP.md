@@ -4,9 +4,9 @@
 
 ---
 
-> **Wat leeft waar: elke bijgehouden map op het hoogste niveau en rootbestand, met een doel van één regel.** Laatst bijgewerkt: 13-11-2026 (OmniRoute v3.8.54)
+> **Wat leeft waar: elke bijgehouden map op het hoogste niveau en rootbestand, met een doel van één regel.**
 >
-> Gebruik deze kaart om uw weg te vinden in de codebase en volg vervolgens de links naar de speciale documenten. Op bovenstaande datum zijn de dossieraantallen gemeten met `git ls-files`. Ze veranderen bij bijna elke release, dus behandel ze als ordes van grootte.
+> Gebruik deze kaart om uw weg te vinden in de codebase en volg vervolgens de links naar de speciale documenten. Bestandsaantallen zijn afkomstig van `git ls-files` en veranderen bij vrijwel elke release. Behandel ze als ordes van grootte.
 
 ## Boom op het hoogste niveau
 
@@ -454,12 +454,13 @@ Veelgebruikte toegangspunten:
 | Script                                                              | Doel                                                                                                      |
 | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | `dev/run-next.mjs`                                                  | `npm run dev` / `npm start` loper                                                                         |
-| `build/build-next-isolated.mjs`                                     | `npm run build` (zelfstandige Next.js -build)                                                             |
+| `build/build-next-isolated.mjs`                                     | Bouwt Next.js na de native afhankelijkheidscontrole in `npm run build` en `npm run build:fast`            |
+| `build/colocate-standalone.mjs`                                     | Bundelt zelfstandige werkers nadat Next.js slaagt in `npm run build`                                      |
 | `build/prepublish.ts`                                               | `npm run build:cli`: assembleert de npm `dist/`                                                           |
 | `build/postinstall.mjs`                                             | npm `postinstall` haak                                                                                    |
 | `build/publicOpenApi.mjs`                                           | `npm run gen:public-openapi`                                                                              |
 | `docs/gen-provider-reference.ts`                                    | `npm run gen:provider-reference` (regenereert PROVIDER_REFERENCE.md)                                      |
-| `docs/gen-openapi-module.mjs`                                       | `prebuild:docs` (genereert `src/app/docs/lib/openapi.generated.ts`)                                       |
+| `docs/gen-openapi-module.mjs`                                       | `npm run build:docs` (genereert `src/app/docs/lib/openapi.generated.ts`)                                  |
 | `i18n/run-translation.mjs`                                          | `npm run i18n:run` (docs-spiegels)                                                                        |
 | `i18n/generate-route-namespaces.mjs`                                | `npm run gen:i18n-routes`                                                                                 |
 | `release/aggregate-changelog.mjs`                                   | Vouwt `changelog.d/` fragmenten tot `CHANGELOG.md`                                                        |
